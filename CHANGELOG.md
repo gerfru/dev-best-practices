@@ -5,6 +5,17 @@ Format: [Semantic Versioning](https://semver.org). Dates: YYYY-MM-DD.
 
 ---
 
+## [5.0.0](https://github.com/gerfru/dev-best-practices/compare/v4.1.0...v5.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* consolidate Dev Best Practices into nine portable engineering skills ([#36](https://github.com/gerfru/dev-best-practices/issues/36))
+
+### Features
+
+* consolidate Dev Best Practices into nine portable engineering skills ([#36](https://github.com/gerfru/dev-best-practices/issues/36)) ([0389440](https://github.com/gerfru/dev-best-practices/commit/0389440314951cc775c46c731bcf5a2d497af406))
+
 ## [4.1.0](https://github.com/gerfru/dev-best-practices/compare/v4.0.0...v4.1.0) (2026-09-03)
 
 
