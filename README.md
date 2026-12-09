@@ -19,6 +19,10 @@ Use domain skills for significant decisions and focused reviews.
 
 ## Usage
 
+[AGENTS.md](AGENTS.md) contains the shared engineering instructions and adaptive execution rules.
+Use [scoped quality guidance](reference/quality-requirements.md) only as needed.
+Run existing project tests, linters and scanners directly; no custom gate runner is required.
+
 The existing plugin layout is retained for Claude Code and Copilot CLI.
 Select a domain by natural language or its native skill invocation.
 Claude commands use the `/dev:<domain>` pattern. Live discovery is pending.

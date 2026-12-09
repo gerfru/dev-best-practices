@@ -1,8 +1,8 @@
 # Compatibility status
 
-The existing Claude Code and Copilot CLI plugin distribution remains intact.
-AGENTS.md is the proposed shared project entry point. Claude-specific imports and
-Copilot client support must be verified before shipping an installer.
-Codex standalone skill packaging remains to be validated.
-No live client discovery, installation, update or migration test has been executed.
-Do not claim platform parity before these tests pass.
+The Claude Code and Copilot CLI plugin layout is retained; nine domain skills replace
+legacy commands. AGENTS.md is the common instruction source, with CLAUDE.md importing it.
+
+Native client discovery, installation, update and migration have not been tested.
+Codex standalone packaging remains pending. Do not claim platform parity.
+Existing project rule blocks must be reviewed and migrated without overwriting exceptions.
