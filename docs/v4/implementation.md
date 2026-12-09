@@ -15,4 +15,4 @@ Baseline: `0fb1ec903ea21e4547bfd7e1ec6d383c420c832d`.
 | Release | Pending |
 
 Use existing project checks. No custom installer or runner is needed.
-The development branch is an alpha, not a validated release.
+This document records the historical consolidation phase. The consolidated architecture now targets v5.0.0; UAT is pending.

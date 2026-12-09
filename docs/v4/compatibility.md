@@ -5,7 +5,7 @@
 | Claude Code local skills | User reported successful VS Code smoke test |
 | Copilot local skills | User reported successful VS Code smoke test |
 | Codex local skills | Not tested |
-| Plugin marketplace installation | Not tested for v4 |
+| Plugin marketplace installation | Not tested for the v5 candidate |
 | Migration of existing projects | Not tested |
 | CI at e4bbcb0 | Run 48327633091 passed lint, links, skill validation and gitleaks |
 

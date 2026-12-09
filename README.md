@@ -4,7 +4,7 @@ Nine focused engineering skills and shared instructions for AI-assisted software
 development. Use native agent capabilities for routine implementation, debugging
 and testing. Use domain skills for significant decisions and focused reviews.
 
-**Status:** Version 4 alpha. Local Claude Code and GitHub Copilot smoke tests
+**Status:** Version 5 release candidate (5.0.0-rc.1). Local Claude Code and GitHub Copilot smoke tests
 reported successful. Codex, migration and comparative evaluation remain pending.
 
 ## Quick Start
@@ -14,10 +14,10 @@ reported successful. Codex, migration and comparative evaluation remain pending.
 In PowerShell, clone the development branch outside your target project:
 
 ```powershell
-git clone --branch develop/v4 https://github.com/gerfru/dev-best-practices.git devbp-v4
+git clone --branch release/v5-uat https://github.com/gerfru/dev-best-practices.git devbp-v5
 ```
 
-If you already have a checkout, use `git pull origin develop/v4` on that branch
+If you already have a checkout, use `git pull origin release/v5-uat` on that branch
 instead. Keep the framework checkout separate from your target project.
 
 ### 2. Install project skills
@@ -37,7 +37,7 @@ for the tested local setup. Avoid duplicate skill discovery.
 Example for Copilot and Claude Code (Windows PowerShell):
 
 ```powershell
-$framework = 'C:\path\to\devbp-v4'
+$framework = 'C:\path\to\devbp-v5'
 $destination = '.claude/skills'
 $skills = Get-ChildItem (Join-Path $framework 'plugins/dev/skills') -Directory
 $collisions = @($skills | Where-Object {
@@ -63,7 +63,7 @@ Review [AGENTS.md](AGENTS.md) and merge applicable rules into your project's
 only to this repository. Preserve existing project requirements.
 
 Claude Code users can add `@AGENTS.md` to their project-root `CLAUDE.md`.
-Do not replace an existing instruction file. Existing v3 users should follow
+Do not replace an existing instruction file. Existing legacy users should follow
 the [migration guide](docs/migration.md).
 
 ### 4. Verify discovery
@@ -111,8 +111,8 @@ Load only relevant skills and references. Report actual verification results.
 ## Compatibility
 
 See [compatibility status](docs/v4/compatibility.md). The existing plugin layout
-is retained, but marketplace installation and updates are not validated for v4.
-The native project installation above is the recommended alpha test path.
+is retained, but marketplace installation and updates are not validated for v5.
+The native project installation above is the recommended UAT path.
 
 Official client documentation:
 
@@ -122,7 +122,7 @@ Official client documentation:
 
 ## Migration
 
-See the [migration guide](docs/migration.md) for the v3-to-v4 mapping,
+See the [migration guide](docs/migration.md) for the legacy-to-v5 mapping,
 safe updates and rollback.
 
 ## Evaluation
