@@ -2,8 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, develop/v4]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
@@ -21,19 +22,27 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
-      - name: Fail if PR adds more than 400 lines
+      - name: Check PR size and approved exception
         env:
           BASE_REF: ${{ github.base_ref }}
+          SIZE_EXCEPTION: ${{ contains(github.event.pull_request.labels.*.name, 'size-exception') }}
         run: |
+          set -o pipefail
           ADDED=$(git diff "origin/$BASE_REF"...HEAD \
             -- . ':(exclude)*.lock' ':(exclude)*-lock.json' \
                ':(exclude)CHANGELOG.md' \
-            | grep -cE '^\+[^+]' || echo 0)
+            | awk '/^\+[^+]/ { count++ } END { print count+0 }')
           echo "Lines added (excl. lockfiles/changelog): $ADDED"
-          if [ "$ADDED" -gt 400 ]; then
-            echo "::error::PR too large (${ADDED} lines added, limit: 400) — please split."
-            exit 1
+          if [ "$ADDED" -le 400 ]; then
+            exit 0
           fi
+          if [ "$SIZE_EXCEPTION" = "true" ]; then
+            echo "::warning::PR exceeds 400 added lines ($ADDED); maintainer size-exception label present. Review the documented justification."
+            exit 0
+          fi
+          echo "::error::PR too large ($ADDED lines added, limit: 400). Split the PR or obtain a documented maintainer size exception."
+          exit 1
+
 
   lint:
     name: Lint
@@ -72,12 +81,6 @@ jobs:
       - name: Validate plugin skills
         run: bash scripts/validate-skills.sh
 
-      - name: Check rule mirror sync
-        run: |
-          diff -r claude/ plugins/dev/rules/ && echo "Mirror in sync" || {
-            echo "plugins/dev/rules/ is out of sync with claude/ — run: cp claude/*.md plugins/dev/rules/"
-            exit 1
-          }
 
   security:
     name: Security

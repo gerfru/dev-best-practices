@@ -1,14 +1,26 @@
 {
   "name": "gerald-dev-best-practices",
-  "owner": { "name": "Gerald" },
+  "owner": {
+    "name": "Gerald"
+  },
   "autoUpdate": true,
   "plugins": [
     {
       "name": "dev",
       "source": "./plugins/dev",
-      "description": "29 skills for software projects: Design (App, Secure, API, Data, Migration, UX, UX Artifacts, LLM, Observability, CI/CD, IaC, Public), Review (App, Architecture, Security, UX, UX Artifacts, LLM, Public), Tools (Debug, Test, Style, Accessibility, Performance), Meta. Grounded in MIT, CMU, Stanford curricula. Works with Claude Code and GitHub Copilot CLI.",
+      "description": "Nine focused engineering domain skills for design and review.",
       "category": "development",
-      "tags": ["best-practices", "security", "architecture", "llm", "accessibility", "performance", "ci-cd", "iac", "copilot-cli"]
+      "tags": [
+        "best-practices",
+        "security",
+        "architecture",
+        "llm",
+        "accessibility",
+        "performance",
+        "ci-cd",
+        "iac",
+        "copilot-cli"
+      ]
     }
   ]
 }

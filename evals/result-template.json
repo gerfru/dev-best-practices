@@ -1,0 +1,20 @@
+{
+  "task_id": null,
+  "variant": null,
+  "agent": null,
+  "agent_version": null,
+  "model": null,
+  "starting_commit": null,
+  "settings": null,
+  "run_id": null,
+  "acceptance_passed": null,
+  "security_findings": null,
+  "false_positives": null,
+  "unnecessary_changes": null,
+  "elapsed_seconds": null,
+  "tokens": null,
+  "cost": null,
+  "user_interactions": null,
+  "evidence": [],
+  "notes": "Not executed"
+}

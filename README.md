@@ -1,229 +1,148 @@
 # Dev Best Practices
 
-[![CI](https://github.com/gerfru/dev-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/gerfru/dev-best-practices/actions/workflows/ci.yml)
+Nine focused engineering skills and shared instructions for AI-assisted software
+development. Use native agent capabilities for routine implementation, debugging
+and testing. Use domain skills for significant decisions and focused reviews.
 
-Opinionated best-practice rules for software projects — RAG systems, AI agents, data pipelines, full-stack web apps. Three detail levels: compact essential rules for `CLAUDE.md`, thematic rule files, and detailed reference docs.
-
-Also a **Claude Code plugin**: install once, get 29 skills in every project. Also works as a **GitHub Copilot CLI plugin** — same repo, same skills.
-
----
+**Status:** Version 4 alpha. Local Claude Code and GitHub Copilot smoke tests
+reported successful. Codex, migration and comparative evaluation remain pending.
 
 ## Quick Start
 
-### Claude Code
+### 1. Download the framework
 
-```bash
-# Add marketplace (once per machine)
-claude plugin marketplace add gerfru/dev-best-practices
-
-# Install plugin
-claude plugin install dev@gerald-dev-best-practices
-
-# Open navigation menu
-/dev:meta-help
-```
-
-**Windows (VS Code):** Claude icon → `/plugin` → Marketplaces → add `gerfru/dev-best-practices` → Plugins → Install `dev`.
-
-### GitHub Copilot CLI
-
-```bash
-# Add marketplace (once per machine)
-copilot plugin marketplace add gerfru/dev-best-practices
-
-# Install plugin
-copilot plugin install dev@gerald-dev-best-practices
-```
-
-Skills are then invocable directly, e.g. `/dev:design-api`, or auto-triggered from a
-natural-language prompt matching a skill's description — same as Claude Code.
-
-Not using Copilot's plugin/marketplace mechanism? Run `/dev:meta-install --target
-copilot-cli --standalone-skills` from a Claude Code session against your target project to
-copy the skill library into `.github/skills/`, `.claude/skills/`, or `.agents/skills/`,
-where Copilot CLI auto-discovers it.
-
----
-
-## Skills
-
-Start with `/dev:meta-help` — shows the full menu and launches any skill directly.
-Or just describe what you need in natural language — Claude picks the right skill automatically.
-
-### Design
-
-| Skill | What it does |
-|---|---|
-| `/dev:design-app` | Stack & architecture decisions from the rule files |
-| `/dev:design-secure` | Threat model, crypto selection, auth, compliance |
-| `/dev:design-api` | REST / GraphQL / gRPC contract design or review |
-| `/dev:design-data` | Schema, normalization, indexes, CQRS / Event Sourcing |
-| `/dev:design-migration` | Zero-downtime strategy: Expand-Contract, Strangler Fig, Saga |
-| `/dev:design-ux` | UX/UI design: interaction model, trust, AI features, anti-patterns |
-| `/dev:design-ux-artifacts` | Structural UX design: problem brief, task/domain model, IA, wireframe, anti-generic-AI visual design |
-| `/dev:design-llm` | LLM system: RAG, fine-tune vs. prompt, agents, evals, guardrails |
-| `/dev:design-observability` | SLO/SLI, Golden Signals, tracing, alerting, incident response |
-| `/dev:design-cicd` | CI/CD pipeline, deployment strategies (Blue-Green, Canary), DORA |
-| `/dev:design-iac` | Infrastructure as Code: Terraform, GitOps, state management, drift detection |
-
-### Review
-
-| Skill | What it does |
-|---|---|
-| `/dev:review-app` | Full audit across 6 axes (architecture, security, tests, CI/CD, …) |
-| `/dev:review-arch` | Coupling, anti-patterns, quality attributes, ADR recommendations |
-| `/dev:review-secure` | Crypto, injection, memory safety, GDPR / ISO 27001 / EU AI Act |
-| `/dev:review-ux` | UX audit based on HAX, PAIR, CHI 2024 and Nielsen Norman |
-| `/dev:review-ux-artifacts` | Structural UX audit: information architecture, requirement-to-UI traceability, generic-AI template detection |
-| `/dev:review-llm` | LLM audit: architecture, evals, prompt injection, OWASP LLM Top 10 |
-
-### Tools
-
-| Skill | What it does |
-|---|---|
-| `/dev:tool-debug [error]` | Root-cause analysis with stack-aware fix suggestions |
-| `/dev:tool-test [focus]` | Write missing tests or design test strategy per test pyramid |
-| `/dev:tool-style [task]` | CSS solution matching your existing system (Tailwind, SCSS, …) |
-| `/dev:tool-a11y` | Accessibility audit: WCAG 2.2, screen reader testing, EU Accessibility Act |
-| `/dev:tool-perf [symptom]` | Performance engineering: USE Method, flame graph, bottleneck analysis, Bentley Rules |
-
-### Meta
-
-| Skill | What it does |
-|---|---|
-| `/dev:meta-help` | Navigation menu — shows all 29 skills, launches chosen one |
-| `/dev:meta-install` | Insert `essential-rules.md` into project `CLAUDE.md` (detects install vs. update) |
-| `/dev:meta-drift` | Compare installed rules block against current rule files |
-| `/dev:meta-sync` | Repo-internal: check if `claude/*.md` still reflects `reference/*.md` |
-| `/dev:meta-create-skill` | Build a new skill: clarify topic, research academic basis, write all files |
-
----
-
-## Repo Structure
-
-```text
-.claude-plugin/
-  marketplace.json          Makes this repo installable as a marketplace
-
-plugins/dev/
-  .claude-plugin/
-    plugin.json             Plugin metadata (name: "dev", version: "3.0.0") — also read by Copilot CLI
-  commands/                 Slash-command definitions (one file per skill) — Claude Code only
-  skills/                   Skill workflow definitions (auto-triggered) — shared with Copilot CLI
-  rules/                    Mirror of claude/*.md (used by skills as reference)
-
-claude/                     Condensed rules for Claude Code
-  essential-rules.md        ~80 lines — copy into project CLAUDE.md
-  app-rules.md              App rules in detail
-  github-rules.md           GitHub / CI rules in detail
-  architecture-rules.md     Architecture rules in detail
-
-reference/                  Detailed docs for humans
-  app-best-practices.md     Security, auth, API, DB, monitoring, OWASP
-  github-best-practices.md  CI/CD, linting, testing, Docker, code review
-  architecture-best-practices.md  Layers, patterns, infra, 12-Factor
-
-docs/
-  skill-research-basis.md   Academic & industry sources per skill
-
-scripts/
-  validate-skills.sh        Plugin structure validator (CI + pre-commit)
-```
-
----
-
-## Using Rules Without the Plugin
-
-### Option 1 — Essential rules only (recommended for most projects)
-
-Copy `claude/essential-rules.md` into your project's `CLAUDE.md` — or use `/dev:meta-install` to do it automatically with version markers.
-
-### Option 2 — Add more depth
-
-Pick sections from `claude/app-rules.md`, `claude/github-rules.md`, or `claude/architecture-rules.md` and append selectively.
-
-### Option 3 — Global rules
-
-Put rules that apply to every project in `~/.claude/CLAUDE.md`:
-
-- Linting / formatting standards
-- Git workflow
-- Security baseline
-
----
-
-## Typical Workflows
-
-**New project:**
-
-```text
-/dev:meta-install        → inserts essential-rules.md into CLAUDE.md
-/dev:design-app          → architecture & stack decisions
-/dev:design-secure       → threat model & security design
-```
-
-**Before release:**
-
-```text
-/dev:review-app          → full audit
-/dev:review-secure       → security code review
-/dev:tool-a11y           → accessibility check (EU Accessibility Act)
-```
-
-**During development:**
-
-```text
-/dev:tool-debug [error]  → root-cause analysis
-/dev:tool-test           → write missing tests
-/dev:tool-style [task]   → CSS fix in your system's style
-```
-
-**LLM / AI features:**
-
-```text
-/dev:design-llm          → RAG vs. fine-tune decision, agent architecture
-/dev:review-llm          → audit existing LLM system (OWASP LLM Top 10)
-```
-
-**Keep rules up to date:**
-
-```text
-/dev:meta-drift          → what changed since last install?
-/dev:meta-install        → update in-place (preserves project exceptions)
-```
-
----
-
-## Maintenance
-
-```bash
-# Sync rule mirrors after editing claude/*.md
-cp claude/*.md plugins/dev/rules/
-
-# Validate plugin structure locally
-bash scripts/validate-skills.sh
-
-# Run all checks (markdownlint + link check + skill validation)
-pre-commit run --all-files
-```
-
-CI runs on every PR: markdown lint → skill validation → link check → secret scan.
-
----
-
-## Troubleshooting
-
-**Skills don't appear after install:** run `/reload-plugins`.
-
-**`Unrecognized token` when adding marketplace:** a JSON file has a BOM. Fix:
+In PowerShell, clone the development branch outside your target project:
 
 ```powershell
-Get-ChildItem -Recurse -File -Path .claude-plugin,plugins | ForEach-Object {
-  $c = Get-Content -Raw -LiteralPath $_.FullName
-  [System.IO.File]::WriteAllText($_.FullName, $c, (New-Object System.Text.UTF8Encoding($false)))
+git clone --branch develop/v4 https://github.com/gerfru/dev-best-practices.git devbp-v4
+```
+
+If you already have a checkout, use `git pull origin develop/v4` on that branch
+instead. Keep the framework checkout separate from your target project.
+
+### 2. Install project skills
+
+From the target project's root, set the path to the framework checkout and
+select the native skill directory for your client:
+
+| Client | Skill directory |
+| --- | --- |
+| Claude Code | `.claude/skills/` |
+| GitHub Copilot in VS Code (local sessions) | `.claude/skills/` or `.agents/skills/` |
+| Codex | `.agents/skills/` |
+
+For Claude Code and Copilot together, one copy in `.claude/skills/` is sufficient
+for the tested local setup. Avoid duplicate skill discovery.
+
+Example for Copilot and Claude Code (Windows PowerShell):
+
+```powershell
+$framework = 'C:\path\to\devbp-v4'
+$destination = '.claude/skills'
+$skills = Get-ChildItem (Join-Path $framework 'plugins/dev/skills') -Directory
+$collisions = @($skills | Where-Object {
+    Test-Path (Join-Path $destination $_.Name)
+})
+if ($collisions.Count -gt 0) {
+    throw "Existing skill directories found. Review before copying."
+}
+New-Item -ItemType Directory -Force $destination | Out-Null
+$skills | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse
 }
 ```
 
-Then push and re-add the marketplace on the client.
+For Codex, set `$destination = '.agents/skills'` instead. Copy only the desired
+skill directories if you do not need all nine. Each directory includes its
+references. Do not copy both sets into the same test project.
 
-**`claude plugin marketplace ...` unknown command** (older Claude Code): use slash commands instead — `/plugin marketplace add ...`.
+### 3. Add engineering instructions
+
+Review [AGENTS.md](AGENTS.md) and merge applicable rules into your project's
+`AGENTS.md`. Remove the framework-maintenance paragraph at the end; it applies
+only to this repository. Preserve existing project requirements.
+
+Claude Code users can add `@AGENTS.md` to their project-root `CLAUDE.md`.
+Do not replace an existing instruction file. Existing v3 users should follow
+the [migration guide](docs/migration.md).
+
+### 4. Verify discovery
+
+Reload VS Code and start a new agent session. Check the skill list and try
+`/architecture` or ask for an architecture review without file changes.
+In Codex, check native skill discovery in the client before using a skill.
+
+For testing this framework itself, run `bash scripts/validate-skills.sh` from
+its checkout. This validator is not needed in target projects.
+
+## Skills
+
+| Skill | Scope |
+| --- | --- |
+| architecture | Design or assess significant software architecture decisions and boundaries. |
+| security | Design security controls or perform focused application security reviews. |
+| api | Design or review API contracts, compatibility and versioning. |
+| data | Design data models or plan and review data and schema migrations. |
+| ux | Design or audit information architecture, interaction, AI UX, visual systems or accessibility. |
+| llm | Design or review LLM applications, RAG, agent architectures and evaluation. |
+| operations | Design or review deployment pipelines, infrastructure and observability. |
+| performance | Investigate measured performance problems and validate optimizations. |
+| release | Assess release readiness or prepare a repository for public distribution. |
+
+## Usage
+
+Use natural-language requests or select a skill explicitly. Examples:
+
+- Review the architecture for unnecessary coupling. Do not edit files.
+- Assess the data pipeline for integrity and reproducibility.
+- Investigate a measured performance bottleneck and verify any improvement.
+
+Use [scoped quality guidance](reference/quality-requirements.md) as needed.
+Run existing project tests, linters and scanners directly.
+
+For reusable task instructions, see [best-practice prompt templates](docs/prompts.md).
+
+## Engineering principles
+
+The shared instructions define three levels of execution: routine, significant
+and critical. Use the smallest change that satisfies the acceptance criteria.
+Load only relevant skills and references. Report actual verification results.
+
+## Compatibility
+
+See [compatibility status](docs/v4/compatibility.md). The existing plugin layout
+is retained, but marketplace installation and updates are not validated for v4.
+The native project installation above is the recommended alpha test path.
+
+Official client documentation:
+
+- [VS Code Agent Skills](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [Codex skills](https://developers.openai.com/codex/skills)
+
+## Migration
+
+See the [migration guide](docs/migration.md) for the v3-to-v4 mapping,
+safe updates and rollback.
+
+## Evaluation
+
+See the [evaluation protocol](evals/README.md). No controlled benchmark results
+are available yet.
+
+## Contributing
+
+Run `bash scripts/validate-skills.sh` and existing CI checks before proposing
+changes. Consult the [research basis](docs/skill-research-basis.md) for historical
+sources and the [implementation status](docs/v4/implementation.md) for open work.
+New skills require a distinct purpose and measurable benefit.
+
+Pull requests should add at most 400 lines (excluding lockfiles and changelog).
+For a justified exception, a maintainer records the reason in the PR and applies
+the `size-exception` label. The label waives only the size limit; all other CI
+checks and review requirements remain in force. Reassess the exception when the
+PR scope changes.
+
+## License
+
+See [LICENSE](LICENSE).

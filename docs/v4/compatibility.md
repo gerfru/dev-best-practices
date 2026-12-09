@@ -1,0 +1,14 @@
+# Compatibility status
+
+| Check | Evidence |
+| --- | --- |
+| Claude Code local skills | User reported successful VS Code smoke test |
+| Copilot local skills | User reported successful VS Code smoke test |
+| Codex local skills | Not tested |
+| Plugin marketplace installation | Not tested for v4 |
+| Migration of existing projects | Not tested |
+| CI at e4bbcb0 | Run 48327633091 passed lint, links, skill validation and gitleaks |
+
+The user reports are not independent logs or controlled evaluations. Client and
+model versions were not recorded. Automatic activation and task quality require
+separate evidence. See the [Quick Start](../../README.md#quick-start) and [migration guide](../migration.md).
