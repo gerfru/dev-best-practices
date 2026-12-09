@@ -100,6 +100,8 @@ Use natural-language requests or select a skill explicitly. Examples:
 Use [scoped quality guidance](reference/quality-requirements.md) as needed.
 Run existing project tests, linters and scanners directly.
 
+For reusable task instructions, see [best-practice prompt templates](docs/prompts.md).
+
 ## Engineering principles
 
 The shared instructions define three levels of execution: routine, significant
