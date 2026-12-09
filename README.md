@@ -4,23 +4,48 @@ Nine focused engineering skills and shared instructions for AI-assisted software
 development. Use native agent capabilities for routine implementation, debugging
 and testing. Use domain skills for significant decisions and focused reviews.
 
-**Status:** Version 4 alpha. Local Claude Code and GitHub Copilot smoke tests
+**Status:** Version 5 release candidate (5.0.0-rc.1). Local Claude Code and GitHub Copilot smoke tests
 reported successful. Codex, migration and comparative evaluation remain pending.
 
 ## Quick Start
 
-### 1. Download the framework
+### Central installation in VS Code
 
-In PowerShell, clone the development branch outside your target project:
+Open Agent Customizations > Plugins > Manage Marketplaces and add
+`gerfru/dev-best-practices` for the default branch. For a pinned UAT checkout,
+append `#release/v5-uat` instead. Install or enable
+`dev` at User scope. Do not retain a second active installation of the same
+plugin. Refresh the marketplace and update through the client, not Git pull.
+
+The candidate includes shared engineering guidance in
+`plugins/dev/rules/engineering.instructions.md`. Rule discovery and activation
+with the existing Claude-format manifest must be verified in the active VS Code
+harness. A visible rule alone is not evidence that it is always applied.
+Check the Instructions inventory and actual request context in a fresh session.
+If the rule is not applied, use the native user instruction mechanism: create a
+user instruction via Agent Customizations, or use
+`~/.copilot/copilot-instructions.md` in the Copilot harness. Merge the shared
+rule body with existing personal instructions; do not overwrite them.
+For Claude Code and Codex, use their native instruction locations until plugin
+rule activation is confirmed. Do not assume portable always-on plugin rules.
+
+Keep project-specific instructions in each project's AGENTS.md. Once the global
+rule is verified, remove only duplicated framework text from local files.
+
+### Standalone installation (alternative)
+
+#### 1. Download the framework
+
+In PowerShell, clone the default branch outside your target project:
 
 ```powershell
-git clone --branch develop/v4 https://github.com/gerfru/dev-best-practices.git devbp-v4
+git clone --branch master https://github.com/gerfru/dev-best-practices.git devbp-v5
 ```
 
-If you already have a checkout, use `git pull origin develop/v4` on that branch
+If you already have a checkout, use `git pull origin master` on that branch
 instead. Keep the framework checkout separate from your target project.
 
-### 2. Install project skills
+#### 2. Install project skills
 
 From the target project's root, set the path to the framework checkout and
 select the native skill directory for your client:
@@ -37,7 +62,7 @@ for the tested local setup. Avoid duplicate skill discovery.
 Example for Copilot and Claude Code (Windows PowerShell):
 
 ```powershell
-$framework = 'C:\path\to\devbp-v4'
+$framework = 'C:\path\to\devbp-v5'
 $destination = '.claude/skills'
 $skills = Get-ChildItem (Join-Path $framework 'plugins/dev/skills') -Directory
 $collisions = @($skills | Where-Object {
@@ -56,17 +81,17 @@ For Codex, set `$destination = '.agents/skills'` instead. Copy only the desired
 skill directories if you do not need all nine. Each directory includes its
 references. Do not copy both sets into the same test project.
 
-### 3. Add engineering instructions
+#### 3. Add engineering instructions
 
-Review [AGENTS.md](AGENTS.md) and merge applicable rules into your project's
+If shared guidance is not centrally active, review [AGENTS.md](AGENTS.md) and merge applicable rules into your project's
 `AGENTS.md`. Remove the framework-maintenance paragraph at the end; it applies
 only to this repository. Preserve existing project requirements.
 
 Claude Code users can add `@AGENTS.md` to their project-root `CLAUDE.md`.
-Do not replace an existing instruction file. Existing v3 users should follow
+Do not replace an existing instruction file. Existing legacy users should follow
 the [migration guide](docs/migration.md).
 
-### 4. Verify discovery
+#### 4. Verify discovery
 
 Reload VS Code and start a new agent session. Check the skill list and try
 `/architecture` or ask for an architecture review without file changes.
@@ -111,8 +136,8 @@ Load only relevant skills and references. Report actual verification results.
 ## Compatibility
 
 See [compatibility status](docs/v4/compatibility.md). The existing plugin layout
-is retained, but marketplace installation and updates are not validated for v4.
-The native project installation above is the recommended alpha test path.
+is retained, but marketplace installation and updates are not validated for v5.
+The native project installation above is the recommended UAT path.
 
 Official client documentation:
 
@@ -122,7 +147,7 @@ Official client documentation:
 
 ## Migration
 
-See the [migration guide](docs/migration.md) for the v3-to-v4 mapping,
+See the [migration guide](docs/migration.md) for the legacy-to-v5 mapping,
 safe updates and rollback.
 
 ## Evaluation
