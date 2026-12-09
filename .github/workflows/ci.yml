@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, develop/v4]
+    branches: [master, develop/v4, release/v5-uat]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
 

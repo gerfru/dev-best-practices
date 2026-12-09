@@ -12,7 +12,8 @@ reported successful. Codex, migration and comparative evaluation remain pending.
 ### Central installation in VS Code
 
 Open Agent Customizations > Plugins > Manage Marketplaces and add
-`gerfru/dev-best-practices#release/v5-uat` for the candidate. Install or enable
+`gerfru/dev-best-practices` for the default branch. For a pinned UAT checkout,
+append `#release/v5-uat` instead. Install or enable
 `dev` at User scope. Do not retain a second active installation of the same
 plugin. Refresh the marketplace and update through the client, not Git pull.
 
@@ -33,18 +34,18 @@ rule is verified, remove only duplicated framework text from local files.
 
 ### Standalone installation (alternative)
 
-### 1. Download the framework
+#### 1. Download the framework
 
-In PowerShell, clone the development branch outside your target project:
+In PowerShell, clone the default branch outside your target project:
 
 ```powershell
-git clone --branch release/v5-uat https://github.com/gerfru/dev-best-practices.git devbp-v5
+git clone --branch master https://github.com/gerfru/dev-best-practices.git devbp-v5
 ```
 
-If you already have a checkout, use `git pull origin release/v5-uat` on that branch
+If you already have a checkout, use `git pull origin master` on that branch
 instead. Keep the framework checkout separate from your target project.
 
-### 2. Install project skills
+#### 2. Install project skills
 
 From the target project's root, set the path to the framework checkout and
 select the native skill directory for your client:
@@ -80,7 +81,7 @@ For Codex, set `$destination = '.agents/skills'` instead. Copy only the desired
 skill directories if you do not need all nine. Each directory includes its
 references. Do not copy both sets into the same test project.
 
-### 3. Add engineering instructions
+#### 3. Add engineering instructions
 
 If shared guidance is not centrally active, review [AGENTS.md](AGENTS.md) and merge applicable rules into your project's
 `AGENTS.md`. Remove the framework-maintenance paragraph at the end; it applies
@@ -90,7 +91,7 @@ Claude Code users can add `@AGENTS.md` to their project-root `CLAUDE.md`.
 Do not replace an existing instruction file. Existing legacy users should follow
 the [migration guide](docs/migration.md).
 
-### 4. Verify discovery
+#### 4. Verify discovery
 
 Reload VS Code and start a new agent session. Check the skill list and try
 `/architecture` or ask for an architecture review without file changes.
