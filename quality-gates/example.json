@@ -1,0 +1,10 @@
+[
+  {
+    "id": "skill-structure",
+    "argv": [
+      "bash",
+      "scripts/validate-skills.sh"
+    ],
+    "required": true
+  }
+]
