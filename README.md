@@ -1,6 +1,6 @@
 # Dev Best Practices
 
-Version 4 alpha — nine domain skills. Not yet validated in live agent clients.
+Version 4 alpha — nine domain skills. Local Claude Code and Copilot smoke tests reported successful; Codex and comparative evaluation pending.
 
 Use native agent capabilities for ordinary implementation, debugging and testing.
 Use domain skills for significant decisions and focused reviews.
@@ -25,8 +25,8 @@ Run existing project tests, linters and scanners directly; no custom gate runner
 
 The existing plugin layout is retained for Claude Code and Copilot CLI.
 Select a domain by natural language or its native skill invocation.
-Claude commands use the `/dev:<domain>` pattern. Live discovery is pending.
-Codex packaging and safe project migration are pending.
+See [native installation and migration](docs/v4/installation.md) for a separate test checkout.
+Marketplace installation and Codex runtime testing are pending.
 Do not install this alpha over an existing production setup without review.
 
 ## Migration
@@ -41,7 +41,7 @@ Do not install this alpha over an existing production setup without review.
 - `tool-perf` → `performance`
 - `review-app`, `design-public`, `review-public` → `release`
 - Debug and test: native agent and project checks.
-- Meta skills: native discovery, Git and existing CI; installation migration pending.
+- Meta skills: native discovery, Git and existing CI; manual migration documented.
 
 Original workflows remain in Git history. Project exceptions must be preserved.
 See [reduction review](docs/v4/reduction-review.md) and [implementation](docs/v4/implementation.md).

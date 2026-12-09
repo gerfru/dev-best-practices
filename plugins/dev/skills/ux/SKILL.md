@@ -10,6 +10,8 @@ Select the relevant mode only. Structural UX: map user tasks, information hierar
 Follow project constraints and scope. Review-only requests do not authorize edits.
 Report actual checks, results, uncertainties and blockers. Load only relevant references.
 
+For structural design, verify role and permission states, task completion and information hierarchy before visual styling. For AI interaction, consult the relevant GenAI principles alongside HAX and PAIR; check dark patterns and accessibility separately.
+
 ## References
 
 - [design-ux-artifacts: anti-ai-visual-checklist.md](references/design-ux-artifacts/anti-ai-visual-checklist.md)

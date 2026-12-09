@@ -10,6 +10,8 @@ Choose release or publication scope. For release, inspect relevant existing test
 Follow project constraints and scope. Review-only requests do not authorize edits.
 Report actual checks, results, uncertainties and blockers. Load only relevant references.
 
+For publication, unresolved credential exposure or sensitive data is a blocker; recommend rotation through the authorized owner. Do not equate passing CI with security or release approval.
+
 ## References
 
 - [design-public: industry-sources.md](references/design-public/industry-sources.md)

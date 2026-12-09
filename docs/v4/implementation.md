@@ -4,15 +4,15 @@ Baseline: `0fb1ec903ea21e4547bfd7e1ec6d383c420c832d`.
 
 | Work | Status |
 | --- | --- |
-| Inventory and reduction review | Complete |
-| Nine consolidated domain skills | Implemented |
-| Shared core and adaptive execution | Implemented |
-| Remove duplicate rule files and custom gate runner | Implemented |
-| Native client installation and legacy project migration | Pending |
-| Internal links, CI and reference currency checks | Pending verification |
+| Inventory, reduction, nine domain skills | Implemented |
+| Shared core and removal of redundant components | Implemented |
+| Claude and Copilot local discovery | User smoke test reported successful |
+| Native installation and migration instructions | Documented |
+| Codex and existing project migration | Runtime tests pending |
+| CI at e4bbcb0 | Passed |
+| Full reference currency and semantic coverage | Pending |
 | Controlled agent evaluations | Not run |
 | Release | Pending |
 
-Use existing project checks rather than a custom gate runner. Preserve specialized
-references; historical rules and workflows are recoverable from the baseline commit.
+Use existing project checks. No custom installer or runner is needed.
 The development branch is an alpha, not a validated release.

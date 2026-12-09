@@ -1,8 +1,14 @@
 # Compatibility status
 
-The Claude Code and Copilot CLI plugin layout is retained; nine domain skills replace
-legacy commands. AGENTS.md is the common instruction source, with CLAUDE.md importing it.
+| Check | Evidence |
+| --- | --- |
+| Claude Code local skills | User reported successful VS Code smoke test |
+| Copilot local skills | User reported successful VS Code smoke test |
+| Codex local skills | Not tested |
+| Plugin marketplace installation | Not tested for v4 |
+| Migration of existing projects | Not tested |
+| CI at e4bbcb0 | Run 48327633091 passed lint, links, skill validation and gitleaks |
 
-Native client discovery, installation, update and migration have not been tested.
-Codex standalone packaging remains pending. Do not claim platform parity.
-Existing project rule blocks must be reviewed and migrated without overwriting exceptions.
+The user reports are not independent logs or controlled evaluations. Client and
+model versions were not recorded. Automatic activation and task quality require
+separate evidence. See [installation](installation.md).

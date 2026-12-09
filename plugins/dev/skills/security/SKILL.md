@@ -10,6 +10,8 @@ Identify assets, trust boundaries, threat actors and applicable requirements. Fo
 Follow project constraints and scope. Review-only requests do not authorize edits.
 Report actual checks, results, uncertainties and blockers. Load only relevant references.
 
+For security design, select an applicable verification baseline and document threat assumptions; for review, test access control at the protected resource, not just the UI. Never treat a team size as sufficient justification for a security assurance level.
+
 ## References
 
 - [design-secure: architecture-patterns.md](references/design-secure/architecture-patterns.md)
