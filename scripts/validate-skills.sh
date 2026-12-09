@@ -87,10 +87,7 @@ if [[ -d "$PLUGIN_DIR/skills" ]]; then
     skill_md="$skill_dir/SKILL.md"
     [[ -f "$skill_md" ]] || continue
 
-    # meta-create-skill documents the ${CLAUDE_PLUGIN_ROOT} anti-pattern by name — exempt it
-    if [[ "$skill_name" == "meta-create-skill" ]]; then
-      pass "[$skill_name] exempt (documents \${CLAUDE_PLUGIN_ROOT} as prohibited pattern by name)"
-    elif grep -q 'CLAUDE_PLUGIN_ROOT' "$skill_md"; then
+    if grep -q 'CLAUDE_PLUGIN_ROOT' "$skill_md"; then
       fail "[$skill_name] SKILL.md uses \${CLAUDE_PLUGIN_ROOT} — breaks Copilot CLI, use a relative path instead"
     else
       pass "[$skill_name] SKILL.md has no \${CLAUDE_PLUGIN_ROOT} usage"
@@ -154,6 +151,13 @@ if [[ -d "$PLUGIN_DIR/commands" ]]; then
 else
   echo "(no commands directory — skipped)"
 fi
+
+# Ensure one command per active domain.
+for skill_md in "$PLUGIN_DIR"/skills/*/SKILL.md; do
+  name=$(basename "$(dirname "$skill_md")")
+  [[ -f "$PLUGIN_DIR/commands/$name.md" ]] || fail "Missing command for $name"
+  grep -qx "name: $name" "$skill_md" || fail "Skill name differs from directory: $name"
+done
 
 # --- Summary ---
 echo ""
