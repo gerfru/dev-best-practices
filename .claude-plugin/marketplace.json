@@ -3,7 +3,7 @@
   "owner": {
     "name": "Gerald"
   },
-  "autoUpdate": true,
+  "autoUpdate": false,
   "plugins": [
     {
       "name": "dev",
