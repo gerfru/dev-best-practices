@@ -129,3 +129,10 @@ Sources: [Claude Code](https://code.claude.com/docs/en/plugins/install),
 [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference),
 [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-plugins),
 [Codex skills](https://learn.chatgpt.com/docs/build-skills).
+
+## Shared instruction migration
+
+The candidate packages a single shared rule derived from AGENTS.md. Verify its
+activation in the active client before removing duplicated local guidance.
+If unsupported, use native user instructions instead. Preserve project-specific
+rules and avoid simultaneous copies of the same shared instructions.

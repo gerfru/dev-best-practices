@@ -159,6 +159,17 @@ for skill_md in "$PLUGIN_DIR"/skills/*/SKILL.md; do
   grep -qx "name: $name" "$skill_md" || fail "Skill name differs from directory: $name"
 done
 
+# Verify the packaged shared instructions against the canonical source.
+echo "=== shared instructions ==="
+RULE="$PLUGIN_DIR/rules/engineering.instructions.md"
+if [[ ! -f "$RULE" ]]; then
+  fail "Missing shared plugin instructions: $RULE"
+elif ! diff -u <(sed '/^For this framework,/,$d' AGENTS.md | sed '${/^$/d;}') <(tail -n +6 "$RULE"); then
+  fail "Plugin instructions differ from AGENTS.md (excluding repository maintenance)"
+else
+  pass "Shared plugin instructions match AGENTS.md"
+fi
+
 # --- Summary ---
 echo ""
 if [[ $ERRORS -gt 0 ]]; then
