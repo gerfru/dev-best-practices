@@ -4,23 +4,23 @@ Nine focused engineering skills and shared instructions for AI-assisted software
 development. Use native agent capabilities for routine implementation, debugging
 and testing. Use domain skills for significant decisions and focused reviews.
 
-**Status:** Version 5 release candidate (5.0.0-rc.1). Local Claude Code and GitHub Copilot smoke tests
-reported successful. Codex, migration and comparative evaluation remain pending.
+**Status:** Version 5.0.0. Central plugin installation and instruction discovery
+confirmed in Copilot for VS Code during UAT. Claude Code local skill discovery
+was reported successful. See compatibility status for remaining limitations.
 
 ## Quick Start
 
 ### Central installation in VS Code
 
 Open Agent Customizations > Plugins > Manage Marketplaces and add
-`gerfru/dev-best-practices` for the default branch. For a pinned UAT checkout,
-append `#release/v5-uat` instead. Install or enable
+`gerfru/dev-best-practices` for the default branch. Install or enable
 `dev` at User scope. Do not retain a second active installation of the same
 plugin. Refresh the marketplace and update through the client, not Git pull.
 
-The candidate includes shared engineering guidance in
-`plugins/dev/rules/engineering.instructions.md`. Rule discovery and activation
-with the existing Claude-format manifest must be verified in the active VS Code
-harness. A visible rule alone is not evidence that it is always applied.
+The plugin includes shared engineering guidance in
+`plugins/dev/rules/engineering.instructions.md`. Rule discovery in the Copilot VS Code harness was confirmed during UAT;
+Copilot reported automatic activation in a project without local AGENTS.md.
+Verify activation in your own harness. A visible rule alone is not evidence that it is always applied.
 Check the Instructions inventory and actual request context in a fresh session.
 If the rule is not applied, use the native user instruction mechanism: create a
 user instruction via Agent Customizations, or use
@@ -135,9 +135,10 @@ Load only relevant skills and references. Report actual verification results.
 
 ## Compatibility
 
-See [compatibility status](docs/v4/compatibility.md). The existing plugin layout
-is retained, but marketplace installation and updates are not validated for v5.
-The native project installation above is the recommended UAT path.
+See [compatibility status](docs/v4/compatibility.md) for tested and untested
+installation paths. Central installation and update were observed in Copilot
+for VS Code. Other clients can use standalone installation; their full v5
+marketplace migration and rollback have not been validated.
 
 Official client documentation:
 

@@ -1,7 +1,7 @@
 # Migration to version 5
 
 Version 5 replaces 29 skills with nine domains. The old workflows remain in Git
-history. No automatic migration or marketplace update has been validated.
+history. Copilot VS Code candidate update was observed; full legacy migration and rollback remain unverified.
 
 ## Skill mapping
 
@@ -33,8 +33,7 @@ history. No automatic migration or marketplace update has been validated.
 7. Roll back using the saved instructions and skill directories if needed.
 
 Do not overwrite existing instruction files or remove old managed rule blocks
-without reviewing the changes. No automatic migration or marketplace update is
-validated for this release candidate.
+without reviewing the changes. Do not assume automatic migration of local files.
 
 
 ## Updates and rollback
@@ -50,13 +49,11 @@ discovery. Do not combine legacy and v5 skill copies for a comparative test.
 
 ## Version and distribution
 
-The previous published repository release is v4.1.0; the older plugin manifest
-used a separate version series (3.x). The consolidated replacement targets
-5.0.0. Do not treat 4.0.0-alpha.1 as the stable release.
+The previous major-series repository release is v4.1.0; the older plugin manifest
+used a separate version series (3.x). The consolidated replacement is version 5.0.0. Do not treat 4.0.0-alpha.1 as the stable release.
 
 The default branch already contains the consolidation. Marketplace consumers
-tracking it may have received those changes. Disable automatic updates in the
-client during UAT. The marketplace default is set to false in this candidate;
+tracking it may have received those changes. The marketplace default is false to preserve controlled updates;
 this does not guarantee that existing client preferences change.
 
 ## Marketplace installations
@@ -132,7 +129,7 @@ Sources: [Claude Code](https://code.claude.com/docs/en/plugins/install),
 
 ## Shared instruction migration
 
-The candidate packages a single shared rule derived from AGENTS.md. Verify its
+The plugin packages a single shared rule derived from AGENTS.md. Verify its
 activation in the active client before removing duplicated local guidance.
 If unsupported, use native user instructions instead. Preserve project-specific
 rules and avoid simultaneous copies of the same shared instructions.
