@@ -137,6 +137,12 @@ changes. Consult the [research basis](docs/skill-research-basis.md) for historic
 sources and the [implementation status](docs/v4/implementation.md) for open work.
 New skills require a distinct purpose and measurable benefit.
 
+Pull requests should add at most 400 lines (excluding lockfiles and changelog).
+For a justified exception, a maintainer records the reason in the PR and applies
+the `size-exception` label. The label waives only the size limit; all other CI
+checks and review requirements remain in force. Reassess the exception when the
+PR scope changes.
+
 ## License
 
 See [LICENSE](LICENSE).
