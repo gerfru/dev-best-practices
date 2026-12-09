@@ -1,9 +1,81 @@
 # Dev Best Practices
 
-Version 4 alpha — nine domain skills. Local Claude Code and Copilot smoke tests reported successful; Codex and comparative evaluation pending.
+Nine focused engineering skills and shared instructions for AI-assisted software
+development. Use native agent capabilities for routine implementation, debugging
+and testing. Use domain skills for significant decisions and focused reviews.
 
-Use native agent capabilities for ordinary implementation, debugging and testing.
-Use domain skills for significant decisions and focused reviews.
+**Status:** Version 4 alpha. Local Claude Code and GitHub Copilot smoke tests
+reported successful. Codex, migration and comparative evaluation remain pending.
+
+## Quick Start
+
+### 1. Download the framework
+
+In PowerShell, clone the development branch outside your target project:
+
+```powershell
+git clone --branch develop/v4 https://github.com/gerfru/dev-best-practices.git devbp-v4
+```
+
+If you already have a checkout, use `git pull origin develop/v4` on that branch
+instead. Keep the framework checkout separate from your target project.
+
+### 2. Install project skills
+
+From the target project's root, set the path to the framework checkout and
+select the native skill directory for your client:
+
+| Client | Skill directory |
+| --- | --- |
+| Claude Code | `.claude/skills/` |
+| GitHub Copilot in VS Code (local sessions) | `.claude/skills/` or `.agents/skills/` |
+| Codex | `.agents/skills/` |
+
+For Claude Code and Copilot together, one copy in `.claude/skills/` is sufficient
+for the tested local setup. Avoid duplicate skill discovery.
+
+Example for Copilot and Claude Code (Windows PowerShell):
+
+```powershell
+$framework = 'C:\path\to\devbp-v4'
+$destination = '.claude/skills'
+$skills = Get-ChildItem (Join-Path $framework 'plugins/dev/skills') -Directory
+$collisions = @($skills | Where-Object {
+    Test-Path (Join-Path $destination $_.Name)
+})
+if ($collisions.Count -gt 0) {
+    throw "Existing skill directories found. Review before copying."
+}
+New-Item -ItemType Directory -Force $destination | Out-Null
+$skills | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse
+}
+```
+
+For Codex, set `$destination = '.agents/skills'` instead. Copy only the desired
+skill directories if you do not need all nine. Each directory includes its
+references. Do not copy both sets into the same test project.
+
+### 3. Add engineering instructions
+
+Review [AGENTS.md](AGENTS.md) and merge applicable rules into your project's
+`AGENTS.md`. Remove the framework-maintenance paragraph at the end; it applies
+only to this repository. Preserve existing project requirements.
+
+Claude Code users can add `@AGENTS.md` to their project-root `CLAUDE.md`.
+Do not replace an existing instruction file. Existing v3 users should follow
+the [migration guide](docs/migration.md).
+
+### 4. Verify discovery
+
+Reload VS Code and start a new agent session. Check the skill list and try
+`/architecture` or ask for an architecture review without file changes.
+In Codex, check native skill discovery in the client before using a skill.
+
+For testing this framework itself, run `bash scripts/validate-skills.sh` from
+its checkout. This validator is not needed in target projects.
+
+## Skills
 
 | Skill | Scope |
 | --- | --- |
@@ -19,34 +91,50 @@ Use domain skills for significant decisions and focused reviews.
 
 ## Usage
 
-[AGENTS.md](AGENTS.md) contains the shared engineering instructions and adaptive execution rules.
-Use [scoped quality guidance](reference/quality-requirements.md) only as needed.
-Run existing project tests, linters and scanners directly; no custom gate runner is required.
+Use natural-language requests or select a skill explicitly. Examples:
 
-The existing plugin layout is retained for Claude Code and Copilot CLI.
-Select a domain by natural language or its native skill invocation.
-See [native installation and migration](docs/v4/installation.md) for a separate test checkout.
-Marketplace installation and Codex runtime testing are pending.
-Do not install this alpha over an existing production setup without review.
+- Review the architecture for unnecessary coupling. Do not edit files.
+- Assess the data pipeline for integrity and reproducibility.
+- Investigate a measured performance bottleneck and verify any improvement.
+
+Use [scoped quality guidance](reference/quality-requirements.md) as needed.
+Run existing project tests, linters and scanners directly.
+
+## Engineering principles
+
+The shared instructions define three levels of execution: routine, significant
+and critical. Use the smallest change that satisfies the acceptance criteria.
+Load only relevant skills and references. Report actual verification results.
+
+## Compatibility
+
+See [compatibility status](docs/v4/compatibility.md). The existing plugin layout
+is retained, but marketplace installation and updates are not validated for v4.
+The native project installation above is the recommended alpha test path.
+
+Official client documentation:
+
+- [VS Code Agent Skills](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [Codex skills](https://developers.openai.com/codex/skills)
 
 ## Migration
 
-- `design-app`, `review-arch` → `architecture`
-- `design-secure`, `review-secure` → `security`
-- `design-api` → `api`
-- `design-data`, `design-migration` → `data`
-- `design-ux`, `review-ux`, `design-ux-artifacts`, `review-ux-artifacts`, `tool-style`, `tool-a11y` → `ux`
-- `design-llm`, `review-llm` → `llm`
-- `design-observability`, `design-cicd`, `design-iac` → `operations`
-- `tool-perf` → `performance`
-- `review-app`, `design-public`, `review-public` → `release`
-- Debug and test: native agent and project checks.
-- Meta skills: native discovery, Git and existing CI; manual migration documented.
+See the [migration guide](docs/migration.md) for the v3-to-v4 mapping,
+safe updates and rollback.
 
-Original workflows remain in Git history. Project exceptions must be preserved.
-See [reduction review](docs/v4/reduction-review.md) and [implementation](docs/v4/implementation.md).
+## Evaluation
 
-## Maintenance
+See the [evaluation protocol](evals/README.md). No controlled benchmark results
+are available yet.
 
-Run `bash scripts/validate-skills.sh` and existing CI checks.
-Use [research basis](docs/skill-research-basis.md) for historical sources.
+## Contributing
+
+Run `bash scripts/validate-skills.sh` and existing CI checks before proposing
+changes. Consult the [research basis](docs/skill-research-basis.md) for historical
+sources and the [implementation status](docs/v4/implementation.md) for open work.
+New skills require a distinct purpose and measurable benefit.
+
+## License
+
+See [LICENSE](LICENSE).

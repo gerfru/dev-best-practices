@@ -11,4 +11,4 @@
 
 The user reports are not independent logs or controlled evaluations. Client and
 model versions were not recorded. Automatic activation and task quality require
-separate evidence. See [installation](installation.md).
+separate evidence. See the [Quick Start](../../README.md#quick-start) and [migration guide](../migration.md).
